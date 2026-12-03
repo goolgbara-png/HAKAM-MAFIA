@@ -94,21 +94,20 @@ function cnt(k,d){
 const row=k=>`<div class="rl"><div><b>${R[k].n}</b><span>${R[k].d}</span></div><div class="stp"><button aria-label="نقّص ${R[k].n}" onclick="cnt('${k}',-1)">−</button><i>${D.c[k]||0}</i><button aria-label="زيّد ${R[k].n}" onclick="cnt('${k}',1)">+</button></div></div>`;
 
 function homeHero(){
-  return `<header class="home-hero" aria-label="واجهة حَكَم مافيا">
-    <div class="hero-topbar">
-      <button class="hero-action" type="button" onclick="audioPanel()">الصوت</button>
-      <button class="hero-action" type="button" onclick="go('guide')">دليل الأدوار والقوانين</button>
-    </div>
-    <div class="hero-kicker">STREET MAFIA EDITION</div>
-    <h1 class="hero-title">HAKAM MAFIA</h1>
-    <p class="hero-subtitle">حَكَم المافيا — الجلسة الاحترافية في جوالك</p>
-    <div class="hero-credit">إعداد وتطوير: عبدالرحمن محمد ضو</div>
-    <div class="hero-mottos">
-      <span class="hero-motto red">قانون أساسي: ممنوع الحلف</span>
-      <span class="hero-motto gold">إذا سكت روحك مش راجل!</span>
-    </div>
-    <p class="hero-lead">جوال واحد يدير الطاولة الدائرية. يوزّع الأدوار بسرية تامة، ويحكم الليل والنهار.</p>
-  </header>`;
+ const recordedGames=hist().length;
+ return `<header class="home-hero" aria-label="واجهة حَكَم مافيا">
+  <div class="hero-topbar">
+   <div class="brand-lockup"><span class="brand-mark">HM</span><span class="brand-copy"><b>HAKAM MAFIA</b><small>STREET EDITION</small></span></div>
+   <div class="hero-actions"><button class="hero-action" onclick="audioPanel()">الصوت</button><button class="hero-action" onclick="go('guide')">دليل اللعب</button></div>
+  </div>
+  <div class="hero-kicker"><span class="hero-live-dot"></span> SOCIAL DEDUCTION · STREET EDITION</div>
+  <h1 class="hero-title"><span>HAKAM</span><strong>MAFIA</strong></h1>
+  <p class="hero-subtitle">حَكَم المافيا — أدر جلستك باحتراف</p>
+  <div class="hero-credit">تطوير وتصميم: عبدالرحمن محمد ضو</div>
+  <div class="hero-mottos"><span class="hero-motto red">قانون الجلسة: ممنوع الحلف</span><span class="hero-motto gold">النقاش بذكاء، والتصويت بدليل</span></div>
+  <p class="hero-lead">أدر الطاولة، وزّع الأدوار بسرية، وتابع مراحل الجلسة من شاشة واحدة.</p>
+  <div class="hero-stats"><div><strong>${tot()}</strong><span>مقعد مهيأ</span></div><div><strong>${RK.length}</strong><span>دور متاح</span></div><div><strong>${recordedGames}</strong><span>جلسة مسجلة</span></div></div>
+ </header>`;
 }
 
 function setup(){
