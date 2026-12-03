@@ -8,7 +8,7 @@
 <meta name="application-name" content="HAKAM MAFIA">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="version" content="1.2.0">
+<meta name="version" content="1.3.0">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="shortcut icon" href="./favicon.ico">
@@ -17,164 +17,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>HAKAM MAFIA — مافيا الشارع</title>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#121212;--sf:#222224;--sf2:#323235;--tx:#f5f3ee;--mu:#9d9a92;--ac:#9c1c28;--gd:#d4af37;--gr:#2a8f5c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg) radial-gradient(ellipse at 50% -8%,#2b2024,transparent 62%) no-repeat fixed;color:var(--tx);font-family:Almarai,Tahoma,sans-serif;line-height:1.7;min-height:100vh;transition:background .4s ease}
-body.mood-night{background:#0b0c12 radial-gradient(ellipse at 50% -10%,#1d172e,transparent 65%) no-repeat fixed}
-body.mood-day{background:#141310 radial-gradient(ellipse at 50% -10%,#332814,transparent 62%) no-repeat fixed}
-.w{max-width:560px;margin:auto;padding:14px 16px 44px}
-.fl{height:12px;background:linear-gradient(#c4283a 0 25%,#0d0d0d 25% 75%,#2a8f5c 75%);border-radius:2px;outline:1px solid #8886;margin-bottom:16px}
-h1,h2,h3,.tag,.tm,.big{font-family:Lalezar,Almarai,sans-serif;font-weight:400}
-h1{font-size:3.4rem;line-height:1.05;margin:0}
-h1 small{display:block;font:400 1rem Almarai,sans-serif;color:var(--mu);margin-top:6px}
-h2{font-size:1.9rem;margin:6px 0}
-h3{font-size:1.3rem;margin:0 0 6px;color:var(--gd)}
-.stp0{display:inline-block;transform:rotate(-2.5deg);border:2px dashed #e0525e;color:#e0525e;padding:2px 12px;margin:10px 0;font-family:Lalezar,sans-serif;font-size:1.15rem}
-.mu{color:var(--mu);font-size:.9rem;margin:6px 0}
-.card{background:var(--sf);border:1px solid var(--sf2);border-radius:6px;padding:14px;margin:14px 0}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
-.btn{display:block;width:100%;padding:13px;margin:10px 0;border-radius:6px;border:2px solid var(--sf2);background:var(--sf2);font:400 1.25rem Lalezar,sans-serif;transition:transform .12s ease,opacity .15s ease}
-.btn:active:not(:disabled){transform:scale(.99)}
-.btn.red{background:var(--gd);border-color:var(--gd);color:#17130a}
-.btn.gold{background:none;border-color:var(--gd);color:var(--gd)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.rl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--sf2)}
-.rl b{display:block}.rl span{font-size:.78rem;color:var(--mu);line-height:1.4;display:block}
-.stp{display:flex;align-items:center;gap:8px;flex:none}
-.stp button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gd);background:none;font-size:1.3rem;color:var(--gd);line-height:1}
-.stp i{font:400 1.5rem Lalezar,sans-serif;min-width:26px;text-align:center;font-style:normal}
-.tot{display:flex;justify-content:space-between;align-items:baseline}
-.big{font-size:2.6rem;color:var(--gd)}
-.pre{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.pre button{padding:6px 12px;border-radius:20px;border:1px solid var(--gd);background:none;color:var(--gd);font-size:.85rem}
-input[type=text],input[type=password],input[type=number],input:not([type]){width:100%;padding:10px;margin:3px 0;border-radius:4px;border:1px solid var(--sf2);background:var(--bg);color:var(--tx);font:inherit}
-input[type=range]{width:100%;accent-color:var(--gd)}
-.names{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.chk{display:flex;gap:8px;align-items:center;margin:8px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.pl{padding:14px 8px;border-radius:4px;border:1.5px solid var(--sf2);background:var(--sf);font:400 1.2rem Lalezar,sans-serif;display:flex;flex-direction:column;align-items:center}
-.pl:nth-child(odd){transform:rotate(-.8deg)}.pl:nth-child(even){transform:rotate(.7deg)}
-.pl span{font:400 .75rem Almarai,sans-serif;color:var(--mu)}
-.pl.done{opacity:.4}.pl.sel{border-color:var(--gd);background:var(--sf2)}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
-.bar .acts{display:flex;gap:6px;flex-wrap:wrap}
-.bar button{padding:6px 10px;border-radius:4px;border:1px solid var(--gd);background:none;color:var(--gd);font-size:.88rem}
-.tag{color:var(--gd);font-size:1.15rem}
-.ann{font-size:1.15rem;border-right:4px solid var(--ac);padding-right:12px;margin:10px 0}
-.nar-box{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--sf2);border-radius:6px;padding:8px 12px;margin:10px 0;font-size:.86rem;color:var(--tx);border:1px solid #d4af3744}
-.nar-box .acts{display:flex;gap:6px;flex-wrap:wrap}
-.nar-box button{background:none;border:1px solid var(--gd);color:var(--gd);border-radius:4px;padding:4px 10px;font-size:.82rem}
-.tm{font-size:4rem;text-align:center;color:var(--gd);line-height:1.2}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cd{width:min(68vw,250px);aspect-ratio:63/88;border-radius:12px;margin:14px auto;display:grid;place-items:center;text-align:center;padding:14px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
-.cd.back{background:repeating-linear-gradient(45deg,#4a1219,#4a1219 9px,#5c1a23 9px,#5c1a23 18px);border:3px double var(--gd);color:var(--gd);font:400 1.4rem Lalezar,sans-serif}
-.cd.front{background:#efe5cc;color:#1a1915;border:3px solid var(--ac);display:flex;flex-direction:column;justify-content:center;gap:8px}
-.cd.front b{font:400 2rem Lalezar,sans-serif}.cd.front small{font-size:.85rem;line-height:1.5}
-.tb{position:relative;width:min(100%,560px);aspect-ratio:1;margin:12px auto;container-type:inline-size}
-.tb:before{content:"";position:absolute;inset:17%;border-radius:50%;background:radial-gradient(circle at 50% 38%,#2e2a2c,#151516 72%);border:2px solid #d4af3766;box-shadow:0 0 44px #d4af3720,0 0 0 8px #0c0c0c,inset 0 0 36px #000}
-.lg0{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;font:400 7cqw/1.05 Lalezar,sans-serif;color:var(--gd);text-shadow:0 0 18px #d4af3755}
-.st{position:absolute;width:calc(var(--w)*1%);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;color:var(--tx)}
-.st b{width:100%;aspect-ratio:1;border-radius:50%;background:var(--sf2);border:2px solid #5a5a5e;display:grid;place-items:center;font:400 calc(var(--w)*.45cqw) Lalezar,sans-serif;transition:box-shadow .2s,border-color .2s}
-.st span{width:100%;text-align:center;font-size:calc(var(--w)*.2cqw);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st em{display:block;font-style:normal;color:#e0525e}
-.st:focus-visible b{outline:2px solid var(--gd);outline-offset:2px}
-.st.sel b{border-color:var(--gd);box-shadow:0 0 0 3px #d4af3744,0 0 18px var(--gd)}
-.st.dead{opacity:.45}.st.dead b{border-color:var(--ac);color:var(--ac);background:#240c10}.st.dead span{text-decoration:line-through}
-.st.sil b{border-style:dashed;border-color:#e0525e}
-.st.done{opacity:.35}
-.tb.tiny .st span{display:none}
-.pl.sil{border-style:dashed;border-color:var(--ac)}
-.pl.blocked{opacity:.58;border-style:dashed;border-color:#87434b}
-.pl-note{display:block!important;color:#f0a1a7!important;font-size:.68rem!important;line-height:1.35!important;text-align:center;margin-top:3px;white-space:normal}
-.st.blocked b{border-style:dashed;border-color:#a14d57;color:#d38a91}
-.st.blocked em{color:#e6a0a6}
-.night-rule{background:#21191c;border:1px solid #74404a;border-radius:9px;padding:9px 12px;color:#ead7d9;font-size:.84rem;margin:8px 0}
-.qb{background:#fff;border-radius:12px;width:min(82vw,310px);margin:12px auto;padding:12px;box-shadow:0 8px 30px #0008}
-.qb svg,.qb canvas,.qb img{display:block;width:100%;height:auto;border-radius:4px}
-.st.cur b,.pl.cur{border-color:#fff;box-shadow:0 0 0 3px #fff3,0 0 18px var(--gd)}
-select{padding:8px;border-radius:4px;border:1px solid var(--sf2);background:var(--bg);color:var(--tx);font:inherit;max-width:55%}
-#modal{position:fixed;inset:0;background:rgba(10,10,8,.93);z-index:20;display:none;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
-#modal>div{max-width:420px;margin:auto}
-#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;padding:10px 16px;border-radius:6px;display:none;z-index:30;max-width:90vw;text-align:center}
-.lg{font-size:.88rem;color:var(--mu);margin:2px 0}
-table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid var(--sf2)}
-details{margin:10px 0;color:var(--mu);font-size:.9rem}summary{cursor:pointer;color:var(--gd)}
-.ft{text-align:center;margin-top:26px;font:400 1.1rem Lalezar,sans-serif;color:var(--gd)}
-.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.76rem;background:#d4af3722;color:var(--gd);border:1px solid #d4af3755}
-
-/* HAKAM MAFIA — polished interface layer */
-:root{--bg:#0c0b0d;--sf:#171518;--sf2:#282329;--tx:#f8f4ee;--mu:#b4abb0;--ac:#a51d2d;--gd:#d7b34b;--gr:#32855d}
-body{background-color:var(--bg);background-image:radial-gradient(ellipse at 50% -8%,#341820 0,transparent 58%);font-size:16px}
-.w{max-width:720px;padding:20px 18px 52px}
-h1{font-size:clamp(2.35rem,8vw,3.4rem);letter-spacing:.2px}
-h2{margin:8px 0 10px}
-.card{background:linear-gradient(145deg,#1c191d,#151317);border:1px solid #41343b;border-radius:12px;padding:16px;margin:16px 0;box-shadow:0 8px 26px #0003}
-.btn{min-height:48px;border-radius:9px;border-width:1px;font-size:1.16rem;letter-spacing:.1px}
-.btn.red{background:linear-gradient(135deg,#a51d2d,#711522);border-color:#c34b57;color:#fff;box-shadow:0 5px 16px #810f2028}
-.btn.gold{border-color:#9d8035;color:#e4c567;background:#211c16}
-.btn:not(:disabled):hover{filter:brightness(1.12)}
-.btn:focus-visible,.bar button:focus-visible,.pre button:focus-visible{outline:3px solid #f1d77f;outline-offset:3px}
-.stp button{width:42px;height:42px}
-.rl{padding:10px 0}
-.rl b{font-size:.98rem}
-.rl span{line-height:1.55}
-input[type=text],input[type=password],input[type=number],input:not([type]),select{border-radius:8px;min-height:42px}
-.names{gap:8px}
-.names input{min-width:0}
-.pre button,.bar button,.nar-box button{border-radius:8px;min-height:38px}
-.nar-box{border-radius:10px;background:#211c20;padding:10px 12px}
-.cd{box-shadow:0 14px 34px #0008}
-.cd.back{background:repeating-linear-gradient(45deg,#48121a,#48121a 9px,#641b26 9px,#641b26 18px)}
-.cd.front{box-shadow:0 12px 35px #0008}
-.tb:before{border-color:#d7b34b88}
-#modal{backdrop-filter:blur(5px)}
-#modal>div{border:1px solid #57434a;border-radius:14px;background:#111014;padding:12px;min-height:120px}
-#toast{border:1px solid #d7b34b88;box-shadow:0 8px 25px #0008;border-radius:10px}
-.ft{font-size:1rem}
-.badge{border-radius:20px}
-@media(max-width:440px){.w{padding:12px 12px 38px}.card{padding:12px}.two{gap:7px}.btn{padding:11px 8px}.names{grid-template-columns:1fr 1fr}.tm{font-size:3.4rem}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-input:focus-visible,select:focus-visible,summary:focus-visible,.st:focus-visible,.pl:focus-visible{outline:3px solid #f1d77f;outline-offset:3px}
-
-
-/* Home hero based on the supplied HAKAM MAFIA reference */
-.home-hero{position:relative;text-align:center;padding:0 0 4px;margin:0 0 20px}
-.home-hero:before{content:"";display:block;height:5px;width:100%;border-radius:9px;background:#b51d2a;margin:0 0 13px;box-shadow:0 0 14px #a51d2d38}
-.hero-topbar{display:flex;direction:ltr;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}
-.hero-action{direction:rtl;border:1px solid #785f24;background:#171518;color:#e4c567;border-radius:10px;padding:8px 12px;min-height:38px;font:700 .86rem Almarai,Tahoma,sans-serif}
-.hero-action:hover{background:#282127;border-color:#c7a342}
-.hero-kicker{display:inline-block;color:#e6bd3c;border:1px solid #70571e;border-radius:30px;background:#211b18;padding:3px 14px;margin:0 0 7px;font:700 .78rem Almarai,sans-serif;letter-spacing:2px}
-.hero-title{font-family:Arial,Almarai,sans-serif!important;font-size:clamp(2.25rem,8vw,3.25rem)!important;line-height:1.12!important;letter-spacing:1px!important;font-weight:900!important;color:#f1eeee;margin:0 0 10px!important;text-shadow:0 3px 14px #0008}
-.hero-subtitle{color:#b7adb0;font-size:.98rem;margin:0 0 5px}
-.hero-credit{display:inline-block;color:#ff9b9f;background:#291417;border:1px dashed #a51d2d;border-radius:8px;padding:5px 13px;margin:0 0 13px;font-weight:700;font-size:.86rem}
-.hero-mottos{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
-.hero-motto{display:inline-flex;align-items:center;justify-content:center;border-radius:24px;padding:6px 12px;font-size:.82rem;font-weight:700}
-.hero-motto.red{color:#ff9ca4;border:1px solid #9f2632;background:#291518}
-.hero-motto.gold{color:#ebc75e;border:1px solid #806323;background:#211d15}
-.hero-lead{color:#b4abb0;font-size:.88rem;margin:0 auto;max-width:560px}
-.audio-panel-note{background:#211c20;border:1px solid #6a5125;border-radius:10px;padding:10px;color:#e8d7a3;font-size:.84rem;line-height:1.7}
-.audio-status{border-right:3px solid var(--gd);padding:8px 10px;background:#211c20;border-radius:7px;color:#ded4c8;font-size:.86rem;margin:10px 0}
-.audio-panel select{width:100%;max-width:100%;margin:5px 0 10px}
-@media(max-width:440px){.hero-action{padding:7px 9px;font-size:.76rem}.hero-title{font-size:2.25rem!important}.hero-subtitle{font-size:.88rem}.hero-lead{font-size:.82rem}}
-.hero-install{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
-.hero-install .btn{width:auto;min-width:180px;margin:0;padding:8px 15px;font-size:.95rem;min-height:40px}
-.event-input{border-color:#806323!important}
-.privacy-note{border-right:3px solid #32855d;background:#16221b;color:#b8d4c2;padding:9px 11px;border-radius:7px;font-size:.82rem;line-height:1.7}
-.score-table th,.score-table td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--sf2)}
-.score-table th{color:var(--gd);font-weight:700}
-.app-version{font:700 .72rem Almarai,sans-serif;color:#9c9297;letter-spacing:.5px;text-align:center;margin-top:10px}
-button:disabled{cursor:not-allowed;opacity:.45}
-@media(max-width:440px){.hero-install .btn{flex:1;min-width:140px}}
-
-</style>
+<link rel="stylesheet" href="./css/app.css">
 </head>
 <body>
-<main class="w" id="app"></main>
-<div id="modal" role="dialog" aria-modal="true" aria-label="نافذة اللعبة"><div id="mb"></div></div>
+<main class="w app-shell" id="app" aria-label="تطبيق حَكَم مافيا"></main>
+<div id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="نافذة اللعبة"><div id="mb"></div></div>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="network-status" class="network-status" role="status" aria-live="polite" hidden>أنت دون اتصال. يمكنك متابعة الجلسة المحلية على هذا الجهاز.</div>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -272,21 +121,20 @@ function cnt(k,d){
 const row=k=>`<div class="rl"><div><b>${R[k].n}</b><span>${R[k].d}</span></div><div class="stp"><button aria-label="نقّص ${R[k].n}" onclick="cnt('${k}',-1)">−</button><i>${D.c[k]||0}</i><button aria-label="زيّد ${R[k].n}" onclick="cnt('${k}',1)">+</button></div></div>`;
 
 function homeHero(){
-  return `<header class="home-hero" aria-label="واجهة حَكَم مافيا">
-    <div class="hero-topbar">
-      <button class="hero-action" type="button" onclick="audioPanel()">الصوت</button>
-      <button class="hero-action" type="button" onclick="go('guide')">دليل الأدوار والقوانين</button>
-    </div>
-    <div class="hero-kicker">STREET MAFIA EDITION</div>
-    <h1 class="hero-title">HAKAM MAFIA</h1>
-    <p class="hero-subtitle">حَكَم المافيا — الجلسة الاحترافية في جوالك</p>
-    <div class="hero-credit">إعداد وتطوير: عبدالرحمن محمد ضو</div>
-    <div class="hero-mottos">
-      <span class="hero-motto red">قانون أساسي: ممنوع الحلف</span>
-      <span class="hero-motto gold">إذا سكت روحك مش راجل!</span>
-    </div>
-    <p class="hero-lead">جوال واحد يدير الطاولة الدائرية. يوزّع الأدوار بسرية تامة، ويحكم الليل والنهار.</p>
-  </header>`;
+ const recordedGames=hist().length;
+ return `<header class="home-hero" aria-label="واجهة حَكَم مافيا">
+  <div class="hero-topbar">
+   <div class="brand-lockup"><span class="brand-mark">HM</span><span class="brand-copy"><b>HAKAM MAFIA</b><small>STREET EDITION</small></span></div>
+   <div class="hero-actions"><button class="hero-action" onclick="audioPanel()">الصوت</button><button class="hero-action" onclick="go('guide')">دليل اللعب</button></div>
+  </div>
+  <div class="hero-kicker"><span class="hero-live-dot"></span> SOCIAL DEDUCTION · STREET EDITION</div>
+  <h1 class="hero-title"><span>HAKAM</span><strong>MAFIA</strong></h1>
+  <p class="hero-subtitle">حَكَم المافيا — أدر جلستك باحتراف</p>
+  <div class="hero-credit">تطوير وتصميم: عبدالرحمن محمد ضو</div>
+  <div class="hero-mottos"><span class="hero-motto red">قانون الجلسة: ممنوع الحلف</span><span class="hero-motto gold">النقاش بذكاء، والتصويت بدليل</span></div>
+  <p class="hero-lead">أدر الطاولة، وزّع الأدوار بسرية، وتابع مراحل الجلسة من شاشة واحدة.</p>
+  <div class="hero-stats"><div><strong>${tot()}</strong><span>مقعد مهيأ</span></div><div><strong>${RK.length}</strong><span>دور متاح</span></div><div><strong>${recordedGames}</strong><span>جلسة مسجلة</span></div></div>
+ </header>`;
 }
 
 function setup(){
@@ -1160,5 +1008,7 @@ render();
 window.__HAKAM_MAFIA_READY__=true;
 window.__HAKAM_MAFIA_VERSION__="1.2.0-pwa";
 </script>
+<script src="./js/app.js" defer></script>
+<script src="./js/ui.js" defer></script>
 </body>
 </html>
