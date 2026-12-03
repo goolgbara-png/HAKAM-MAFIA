@@ -48,6 +48,10 @@ for feature in required:
     if feature not in html:
         errors.append(f"Missing feature or asset reference: {feature}")
 
+app_js = (ROOT / "js/app.js").read_text(encoding="utf-8")
+if "serviceWorker.register" not in app_js:
+    errors.append("Service Worker registration missing from js/app.js")
+
 for asset in audit.assets:
     if asset.startswith(("https://", "http://", "data:", "#")):
         continue
