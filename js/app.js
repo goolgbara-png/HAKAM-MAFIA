@@ -482,8 +482,6 @@ function newGame(){if(timer){clearInterval(timer);timer=null}stopAllSpeech();las
 /* ---------- لوحة الحكم ---------- */
 function panel(){G.pin?M(`<h3>لوحة الحكم</h3><p class="mu">دخّل الرمز.</p><input id="pp" inputmode="numeric" maxlength="4" placeholder="4 أرقام"><button class="btn red" onclick="unlock()">افتح</button><button class="btn" onclick="cm()">سكّر</button>`):showP()}
 async function unlock(){try{if(await H($('#pp').value)===G.pin)showP();else toast('الرمز غلط')}catch(e){toast('تعذّر التحقق من الرمز في هذا المتصفح')}}
-function showP(){M(`<h3>لوحة الحكم</h3><div class="card"><table>${G.names.map((n,i)=>`<tr style="${G.alive[i]?'':'opacity:.45'}"><td>${esc(n)}</td><td>${R[G.roles[i]].n}</td><td>${G.alive[i]?'عايش':'خرج'}</td></tr>`).join('')}</table></div><div class="card"><h3>شن صار</h3>${G.log.length?G.log.map(l=>`<p class="lg">${esc(l)}</p>`).join(''):'<p class="lg">لسا ما صار شي.</p>'}</div><button class="btn" onclick="cm()">سكّر</button><button class="btn gold" onclick="cm();go('guide')">دليل الأدوار</button><button class="btn gold" onclick="if(confirm('تبي تنهي اللعبة؟'))newGame()">أنهي اللعبة</button>`)}
-
 /* ---------- QR مُحسّن مع منطقة هادئة وعمل دون إنترنت عبر رابط مدمج ---------- */
 const QE=[10,16,26,18,24,16,18,22,22,26],QB=[1,1,1,2,2,4,4,4,5,5];
 const gm=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*285);z^=((y>>>i)&1)*x}return z};
@@ -979,4 +977,4 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||['localhost','12
 warmSpeechVoices();
 render();
 window.__HAKAM_MAFIA_READY__=true;
-window.__HAKAM_MAFIA_VERSION__="1.3.0-modular";
+window.__HAKAM_MAFIA_VERSION__="1.4.0-judge-dashboard";
