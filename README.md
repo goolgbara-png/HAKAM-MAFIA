@@ -1,5 +1,7 @@
 # HAKAM MAFIA
 
+Current development release: **1.4.0** — dedicated judge control centre and expanded engine regression tests.
+
 Arabic right-to-left game-host PWA.
 
 ## Technology
@@ -13,10 +15,12 @@ Arabic right-to-left game-host PWA.
 - `index.html`: document shell
 - `css/app.css`: visual system
 - `js/app.js`: existing game engine and global actions
+- `js/judge.js`: dedicated judge control centre (shares the classic-script game state)
 - `js/ui.js`: UI-only behavior, transitions and connection state
 - `sw.js`: offline app shell
 - `manifest.webmanifest`: installation metadata
-- `tests/app.spec.js`: browser tests
+- `tests/app.spec.js`: app shell and user-flow browser tests
+- `tests/engine.spec.js`: regression tests for shuffle, night targets, protections, sniper outcomes and win checks
 
 The game engine remains a classic script because existing buttons call global functions through HTML event handlers. New UI behavior is isolated in `js/ui.js`.
 
