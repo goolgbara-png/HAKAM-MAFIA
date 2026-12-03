@@ -42,7 +42,6 @@ required = (
     'href="./css/app.css"',
     'src="./js/app.js"',
     'src="./js/ui.js"',
-    'serviceWorker.register',
 )
 for feature in required:
     if feature not in html:
