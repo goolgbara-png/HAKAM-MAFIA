@@ -75,7 +75,7 @@ test('guard protection redirects the kill to the guard', async ({ page }) => {
       alive: [1, 1, 1, 1],
       used: 0
     };
-    return resolveNightDeaths({ kill: 1, grd: 2 });
+    return resolveNightDeaths({ kill: 1, grd: 1 });
   });
 
   expect(deaths).toEqual([2]);
