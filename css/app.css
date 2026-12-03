@@ -178,3 +178,54 @@ input[type=text],input[type=password],input[type=number],input:not([type]),selec
 .screen-enter{animation:screenEnter .24s ease both}@keyframes screenEnter{from{opacity:.7;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.w{width:min(100% - 18px,900px);padding:12px 4px 42px}.home-hero{padding:17px;border-radius:22px}.hero-topbar{align-items:flex-start;gap:12px;margin-bottom:20px}.hero-actions{width:100%}.hero-action{flex:1}.hero-title{font-size:clamp(2.5rem,13vw,3.6rem)!important;letter-spacing:-1.5px!important}.hero-stats{gap:4px;margin-top:18px;padding-top:13px}.hero-stats div{padding:4px 7px}.hero-stats strong{font-size:1.25rem}.hero-stats span{font-size:.64rem}.card{padding:14px;border-radius:18px;margin:12px 0}.btn{font-size:.98rem;padding:11px 9px}.bar{align-items:flex-start}.bar .acts{width:100%}.bar button{flex:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* HAKAM MAFIA 1.4 — Judge control centre */
+#modal>div{max-width:560px}
+.judge-dashboard{display:grid;gap:10px;text-align:right}
+.judge-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.judge-heading h2{margin:2px 0 4px}
+.judge-heading .hero-kicker{margin:0;color:var(--gd);font-size:.7rem;letter-spacing:1.1px}
+.judge-phase{flex:none;border:1px solid #b58e3c;border-radius:999px;padding:5px 12px;color:var(--gd);font-size:.82rem}
+.judge-session-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#ffffff08;border:1px solid var(--sf2);border-radius:9px}
+.judge-session-meta span{font-size:.8rem;color:var(--mu)}
+.judge-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.judge-stat{min-width:0;padding:10px 5px;text-align:center;border:1px solid var(--sf2);border-radius:9px;background:#ffffff06}
+.judge-stat strong{display:block;color:var(--gd);font:400 1.55rem Lalezar,sans-serif;line-height:1.15}
+.judge-stat span{display:block;font-size:.72rem;color:var(--mu);white-space:normal}
+.judge-section{margin:4px 0}
+.judge-section h4{margin:0 0 8px;color:var(--gd);font-size:1rem}
+.judge-section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.judge-player-list{display:grid;gap:6px}
+.judge-player-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid var(--sf2);border-radius:8px;background:#ffffff05}
+.judge-player-row[data-player-state="out"]{opacity:.68}
+.judge-player-main{min-width:0}
+.judge-player-main>b{display:block;overflow-wrap:anywhere}
+.judge-player-main>small{display:block;color:var(--mu);font-size:.78rem;margin-top:1px}
+.judge-player-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.judge-pill{display:inline-flex;align-items:center;border-radius:999px;padding:2px 7px;font-size:.68rem;border:1px solid #ffffff22}
+.judge-pill.alive{color:#8ed3a8;border-color:#32855d88}
+.judge-pill.out{color:#e6a0a6;border-color:#a51d2d88}
+.judge-pill.muted{color:#e7bd75;border-color:#b58e3c88}
+.judge-pill.protected{color:#9fc8ef;border-color:#5486b388}
+.judge-pill.spent{color:var(--mu)}
+.judge-seat{flex:none;color:var(--mu);font-size:.72rem}
+.judge-steps{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.judge-step{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:7px;border:1px solid var(--sf2)}
+.judge-step::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--mu)}
+.judge-step.done::before{background:#56a977}
+.judge-step.current{border-color:#b58e3c;background:#d7b34b0c}
+.judge-step.current::before{background:var(--gd);box-shadow:0 0 0 4px #d7b34b22}
+.judge-step-name{flex:1;font-size:.82rem}
+.judge-step small{color:var(--mu);font-size:.73rem;text-align:left}
+.judge-log-entry{padding:7px 0;margin:0;border-bottom:1px solid var(--sf2);font-size:.82rem;color:var(--mu)}
+.judge-log-entry:last-child{border-bottom:0}
+.judge-actions{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+.judge-actions .btn{margin:4px 0}
+@media(max-width:430px){
+  #modal{padding-left:10px;padding-right:10px}
+  .judge-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .judge-heading{align-items:center}
+  .judge-session-meta{align-items:flex-start;flex-direction:column}
+  .judge-actions{grid-template-columns:1fr}
+}
