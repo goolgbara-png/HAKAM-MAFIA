@@ -46,6 +46,7 @@ required = (
     'src="./js/backup.js"',
     'src="./js/ui.js"',
     'src="./js/interactions.js"',
+    'src="./js/rooms.js"',
 )
 for feature in required:
     if feature not in html:
@@ -85,7 +86,7 @@ if any(not re.search(r"\bsrc\s*=", attrs, flags=re.IGNORECASE) for attrs in scri
 if re.search(r"<style\b", html, flags=re.IGNORECASE):
     errors.append("Inline style block found; application CSS must be external")
 
-for relative in ("js/app.js", "js/judge.js", "js/backup.js", "js/ui.js", "js/interactions.js", "sw.js"):
+for relative in ("js/app.js", "js/judge.js", "js/backup.js", "js/ui.js", "js/interactions.js", "js/rooms.js", "sw.js"):
     path = ROOT / relative
     if not path.is_file():
         errors.append(f"Missing JavaScript file: {relative}")
@@ -99,10 +100,20 @@ for relative in ("js/app.js", "js/judge.js", "js/backup.js", "js/ui.js", "js/int
     if result.returncode:
         errors.append(f"JavaScript syntax error in {relative}:\n{result.stderr.strip()}")
 
+worker_result = subprocess.run(
+    ["node", "--input-type=module", "--check"],
+    input=(ROOT / "worker/index.js").read_text(encoding="utf-8"),
+    capture_output=True,
+    text=True,
+    check=False,
+)
+if worker_result.returncode:
+    errors.append(f"JavaScript syntax error in worker/index.js:\n{worker_result.stderr.strip()}")
+
 if errors:
     print("Quality checks failed:")
     for error in errors:
         print(f" - {error}")
     raise SystemExit(1)
 
-print(f"Quality checks passed. HTML: {len(html.encode('utf-8')):,} bytes; scripts checked: 6; unique IDs: {len(audit.ids)}.")
+print(f"Quality checks passed. HTML: {len(html.encode('utf-8')):,} bytes; scripts checked: 7 + room Worker; unique IDs: {len(audit.ids)}.")
