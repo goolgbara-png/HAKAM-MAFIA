@@ -115,6 +115,11 @@ function setup(){
   const vs=getArabicVoices();
   $('#app').innerHTML=`${homeHero()}
 <div class="hero-install"><button class="btn gold" type="button" onclick="installApp()">تثبيت HAKAM MAFIA كتطبيق</button></div>
+<div class="card"><h3>النسخ الاحتياطي والاستعادة</h3>
+<p class="backup-warning">يمكنك تنزيل نسخة من الإعدادات والإحصائيات والجلسة المحفوظة، ثم استعادتها لاحقًا. ملف النسخة قد يحتوي على أدوار سرية من مباراة جارية؛ لا تشاركه مع اللاعبين.</p>
+<div class="backup-tools"><button class="btn gold" type="button" onclick="exportHakamBackup()">تنزيل نسخة احتياطية</button><button class="btn" type="button" onclick="document.getElementById('hakam-backup-file').click()">استعادة نسخة احتياطية</button></div>
+<input id="hakam-backup-file" type="file" accept="application/json,.json" hidden onchange="importHakamBackup(this)">
+</div>
 ${r&&r.G&&r.V!='setup'&&r.G.phase!='end'?`<button class="btn gold" onclick="resume()">كمّل اللعبة اللي فاتت</button>`:''}
 <div class="card"><div class="tot"><h3>الورق في هالجولة</h3><span class="big">${n}</span></div><p class="mu">المجموع هو عدد اللاعبين، وكل ما تزيد ورقة يزيد لاعب.</p>
 <div class="pre">${PRE.map((p,i)=>`<button onclick="D.c={...PRE[${i}][1]};saveSetup();setup()">${p[0]}</button>`).join('')}<button onclick="sug()">اقتراح الحكم (حسب العدد)</button></div>
