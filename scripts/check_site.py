@@ -40,10 +40,12 @@ required = (
     'id="app"',
     'aria-live="polite"',
     'href="./css/app.css"',
+    'href="./css/premium.css"',
     'src="./js/app.js"',
     'src="./js/judge.js"',
     'src="./js/backup.js"',
     'src="./js/ui.js"',
+    'src="./js/interactions.js"',
 )
 for feature in required:
     if feature not in html:
@@ -77,13 +79,13 @@ try:
 except Exception as exc:
     errors.append(f"Invalid manifest: {exc}")
 
-script_tags = re.findall(r"<script\b([^>]*)>", html, flags=re.IGNORECASE)
-if any(not re.search(r"\bsrc\s*=", attrs, flags=re.IGNORECASE) for attrs in script_tags):
+script_tags = re.findall(r"<script\\b([^>]*)>", html, flags=re.IGNORECASE)
+if any(not re.search(r"\\bsrc\\s*=", attrs, flags=re.IGNORECASE) for attrs in script_tags):
     errors.append("Inline script found; application JavaScript must be external")
-if re.search(r"<style\b", html, flags=re.IGNORECASE):
+if re.search(r"<style\\b", html, flags=re.IGNORECASE):
     errors.append("Inline style block found; application CSS must be external")
 
-for relative in ("js/app.js", "js/judge.js", "js/backup.js", "js/ui.js", "sw.js"):
+for relative in ("js/app.js", "js/judge.js", "js/backup.js", "js/ui.js", "js/interactions.js", "sw.js"):
     path = ROOT / relative
     if not path.is_file():
         errors.append(f"Missing JavaScript file: {relative}")
@@ -95,7 +97,7 @@ for relative in ("js/app.js", "js/judge.js", "js/backup.js", "js/ui.js", "sw.js"
         check=False,
     )
     if result.returncode:
-        errors.append(f"JavaScript syntax error in {relative}:\n{result.stderr.strip()}")
+        errors.append(f"JavaScript syntax error in {relative}:\\n{result.stderr.strip()}")
 
 if errors:
     print("Quality checks failed:")
@@ -103,4 +105,4 @@ if errors:
         print(f" - {error}")
     raise SystemExit(1)
 
-print(f"Quality checks passed. HTML: {len(html.encode('utf-8')):,} bytes; scripts checked: 5; unique IDs: {len(audit.ids)}.")
+print(f"Quality checks passed. HTML: {len(html.encode('utf-8')):,} bytes; scripts checked: 6; unique IDs: {len(audit.ids)}.")
