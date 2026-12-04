@@ -26,6 +26,7 @@ test('loads the Arabic app shell and separate design assets', async ({ page }) =
   await expect(page.locator('script[src="./js/interactions.js"]')).toHaveCount(1);
   await expect(page.evaluate(() => window.HAKAM_INTERACTIONS.version)).resolves.toBe('1.6.0');
   await expect(page.locator('.hero-stats')).toBeVisible();
+  await expect(page.evaluate(() => window.__HAKAM_MAFIA_VERSION__)).resolves.toBe('1.6.0-premium-ui');
   await expect(page.evaluate(() => window.__HAKAM_JUDGE_VERSION__)).resolves.toBe('1.4.0');
 
   expect(errors).toEqual([]);
