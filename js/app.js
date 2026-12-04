@@ -977,4 +977,4 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||['localhost','12
 warmSpeechVoices();
 render();
 window.__HAKAM_MAFIA_READY__=true;
-window.__HAKAM_MAFIA_VERSION__="1.4.0-judge-dashboard";
+window.__HAKAM_MAFIA_VERSION__="1.5.0-reliability";
