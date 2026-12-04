@@ -145,7 +145,7 @@ ${vs.length?`<div class="rl"><b>نبرة / صوت الجهاز</b><select onchan
 <button class="btn red" onclick="startGame()">اخلط ووزّع الورق</button>
 <p class="lg">على جوالك: ${s.g} لعبة · المافيا غلبت ${s.m} · الربع غلبو ${s.c}</p>
 <div class="two"><button class="btn gold" onclick="go('stats')">الإحصائيات</button><button class="btn gold" onclick="go('guide')">دليل الأدوار</button></div>
-<div class="ft">HAKAM MAFIA · Commercial MVP 1.1.1<br>صنع عبدالرحمن محمد ضو</div>`;
+<div class="ft">HAKAM MAFIA · الإصدار 1.6.0<br>صنع عبدالرحمن محمد ضو</div>`;
 }
 
 function testNarrator(){
@@ -982,4 +982,4 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||['localhost','12
 warmSpeechVoices();
 render();
 window.__HAKAM_MAFIA_READY__=true;
-window.__HAKAM_MAFIA_VERSION__="1.5.0-reliability";
+window.__HAKAM_MAFIA_VERSION__="1.6.0-premium-ui";

@@ -17,12 +17,16 @@ test('loads the Arabic app shell and separate design assets', async ({ page }) =
   await expect(page.locator('.hero-title')).toContainText('HAKAM');
   await expect(page.locator('.hero-title')).toContainText('MAFIA');
   await expect(page.locator('link[href="./css/app.css"]')).toHaveCount(1);
+  await expect(page.locator('link[href="./css/premium.css"]')).toHaveCount(1);
   await expect(page.locator('script[src="./js/app.js"]')).toHaveCount(1);
   await expect(page.locator('script[src="./js/judge.js"]')).toHaveCount(1);
   await expect(page.locator('script[src="./js/backup.js"]')).toHaveCount(1);
   await expect(page.evaluate(() => window.HAKAM_BACKUP.version)).resolves.toBe(1);
   await expect(page.locator('script[src="./js/ui.js"]')).toHaveCount(1);
+  await expect(page.locator('script[src="./js/interactions.js"]')).toHaveCount(1);
+  await expect(page.evaluate(() => window.HAKAM_INTERACTIONS.version)).resolves.toBe('1.6.0');
   await expect(page.locator('.hero-stats')).toBeVisible();
+  await expect(page.evaluate(() => window.__HAKAM_MAFIA_VERSION__)).resolves.toBe('1.6.0-premium-ui');
   await expect(page.evaluate(() => window.__HAKAM_JUDGE_VERSION__)).resolves.toBe('1.4.0');
 
   expect(errors).toEqual([]);
