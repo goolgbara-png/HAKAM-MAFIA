@@ -38,7 +38,7 @@ export default {
       const stub=env.ROOMS.get(env.ROOMS.idFromName(parts[2]));
       if(request.method==="POST" && parts[3]==="join"){
         let body;try{body=await request.json()}catch{return json({ok:false,error:"Invalid JSON"},400,cors)}
-        return stub.fetch("https://room.internal/join",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:cleanName(body?.name),token:randomToken()})}).then(async r=>json(await r.json(),r.status,cors));
+        return stub.fetch("https://room.internal/join",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:cleanName(body?.name),token:randomToken(),code:parts[2]})}).then(async r=>json(await r.json(),r.status,cors));
       }
       if(request.method==="GET" && parts[3]==="status") return stub.fetch("https://room.internal/status").then(async r=>json(await r.json(),r.status,cors));
     }
@@ -68,7 +68,7 @@ export class RoomDurableObject {
       if(room.players.some(p=>p.name.toLocaleLowerCase()===b.name.toLocaleLowerCase()))return json({ok:false,error:"Name already in use"},409);
       const seat=room.players.length;room.players.push({seat,name:b.name,token:b.token,connected:false,seenRole:false,alive:true,vote:null});
       await this.state.storage.put("room",room);await this.broadcast(room);
-      return json({ok:true,code:this.state.id.toString().slice(-5),token:b.token,seat});
+      return json({ok:true,code:b.code,token:b.token,seat});
     }
     if(path==="/status"&&request.method==="GET")return json({ok:true,phase:room.phase,players:room.players.map(p=>({seat:p.seat,name:p.name,connected:p.connected}))});
     if(path==="/ws"&&request.headers.get("Upgrade")==="websocket")return this.connect(request,room);
