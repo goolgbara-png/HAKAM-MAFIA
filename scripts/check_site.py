@@ -42,6 +42,7 @@ required = (
     'href="./css/app.css"',
     'src="./js/app.js"',
     'src="./js/judge.js"',
+    'src="./js/backup.js"',
     'src="./js/ui.js"',
 )
 for feature in required:
@@ -82,7 +83,7 @@ if any(not re.search(r"\bsrc\s*=", attrs, flags=re.IGNORECASE) for attrs in scri
 if re.search(r"<style\b", html, flags=re.IGNORECASE):
     errors.append("Inline style block found; application CSS must be external")
 
-for relative in ("js/app.js", "js/judge.js", "js/ui.js", "sw.js"):
+for relative in ("js/app.js", "js/judge.js", "js/backup.js", "js/ui.js", "sw.js"):
     path = ROOT / relative
     if not path.is_file():
         errors.append(f"Missing JavaScript file: {relative}")
@@ -102,4 +103,4 @@ if errors:
         print(f" - {error}")
     raise SystemExit(1)
 
-print(f"Quality checks passed. HTML: {len(html.encode('utf-8')):,} bytes; scripts checked: 3; unique IDs: {len(audit.ids)}.")
+print(f"Quality checks passed. HTML: {len(html.encode('utf-8')):,} bytes; scripts checked: 5; unique IDs: {len(audit.ids)}.")
