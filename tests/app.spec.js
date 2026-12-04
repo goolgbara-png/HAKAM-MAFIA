@@ -24,9 +24,11 @@ test('loads the Arabic app shell and separate design assets', async ({ page }) =
   await expect(page.evaluate(() => window.HAKAM_BACKUP.version)).resolves.toBe(1);
   await expect(page.locator('script[src="./js/ui.js"]')).toHaveCount(1);
   await expect(page.locator('script[src="./js/interactions.js"]')).toHaveCount(1);
+  await expect(page.locator('script[src="./js/rooms.js"]')).toHaveCount(1);
+  await expect(page.evaluate(() => typeof window.HAKAM_ROOMS.open)).resolves.toBe('function');
   await expect(page.evaluate(() => window.HAKAM_INTERACTIONS.version)).resolves.toBe('1.6.0');
   await expect(page.locator('.hero-stats')).toBeVisible();
-  await expect(page.evaluate(() => window.__HAKAM_MAFIA_VERSION__)).resolves.toBe('1.6.0-premium-ui');
+  await expect(page.evaluate(() => window.__HAKAM_MAFIA_VERSION__)).resolves.toBe('1.7.0-multi-device-rooms');
   await expect(page.evaluate(() => window.__HAKAM_JUDGE_VERSION__)).resolves.toBe('1.4.0');
 
   expect(errors).toEqual([]);

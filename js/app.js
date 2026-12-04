@@ -114,7 +114,7 @@ function setup(){
   const r=ld(),s=st(),n=tot();
   const vs=getArabicVoices();
   $('#app').innerHTML=`${homeHero()}
-<div class="hero-install"><button class="btn gold" type="button" onclick="installApp()">تثبيت HAKAM MAFIA كتطبيق</button></div>
+<div class="hero-install"><button class="btn gold" type="button" onclick="installApp()">تثبيت HAKAM MAFIA كتطبيق</button><button class="btn gold" type="button" onclick="HAKAM_ROOMS.open()">🌐 غرفة متعددة الأجهزة</button></div>
 <div class="card"><h3>النسخ الاحتياطي والاستعادة</h3>
 <p class="backup-warning">يمكنك تنزيل نسخة من الإعدادات والإحصائيات والجلسة المحفوظة، ثم استعادتها لاحقًا. ملف النسخة قد يحتوي على أدوار سرية من مباراة جارية؛ لا تشاركه مع اللاعبين.</p>
 <div class="backup-tools"><button class="btn gold" type="button" onclick="exportHakamBackup()">تنزيل نسخة احتياطية</button><button class="btn" type="button" onclick="document.getElementById('hakam-backup-file').click()">استعادة نسخة احتياطية</button></div>
@@ -982,4 +982,4 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||['localhost','12
 warmSpeechVoices();
 render();
 window.__HAKAM_MAFIA_READY__=true;
-window.__HAKAM_MAFIA_VERSION__="1.6.0-premium-ui";
+window.__HAKAM_MAFIA_VERSION__="1.7.0-multi-device-rooms";
