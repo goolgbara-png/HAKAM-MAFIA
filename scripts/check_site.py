@@ -103,4 +103,4 @@ if errors:
         print(f" - {error}")
     raise SystemExit(1)
 
-print(f"Quality checks passed. HTML: {len(html.encode('utf-8')):,} bytes; scripts checked: 3; unique IDs: {len(audit.ids)}.")
+print(f"Quality checks passed. HTML: {len(html.encode('utf-8')):,} bytes; scripts checked: 5; unique IDs: {len(audit.ids)}.")
