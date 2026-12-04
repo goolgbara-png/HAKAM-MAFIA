@@ -31,16 +31,16 @@ export default {
       const hostName=cleanName(body?.hostName);
       if(!hostName)return json({ok:false,error:"Enter a valid host name"},400,cors);
       let code,stub;
-      for(let i=0;i<5;i++){code=makeCode();stub=env.ROOMS.get(env.ROOMS.idFromName(code));const r=await stub.fetch("https://room.internal/init",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({hostName,hostToken:randomToken(),createdAt:Date.now()})});if(r.status!==409){const d=await r.json();return json(d,r.status,cors)}}
+      for(let i=0;i<5;i++){code=makeCode();stub=env.ROOMS.get(env.ROOMS.idFromName(code));const r=await stub.fetch("https://room.internal/init",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({hostName,hostToken:randomToken(),createdAt:Date.now(),code})});if(r.status!==409){const d=await r.json();return json(d,r.status,cors)}}
       return json({ok:false,error:"Could not allocate a room"},503,cors);
     }
-    if(parts.length===3 && safeCode(parts[2])){
+    if(parts.length===4 && safeCode(parts[2])){
       const stub=env.ROOMS.get(env.ROOMS.idFromName(parts[2]));
-      if(request.method==="POST" && parts[2] && url.pathname.endsWith("/join")){
+      if(request.method==="POST" && parts[3]==="join"){
         let body;try{body=await request.json()}catch{return json({ok:false,error:"Invalid JSON"},400,cors)}
         return stub.fetch("https://room.internal/join",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:cleanName(body?.name),token:randomToken()})}).then(async r=>json(await r.json(),r.status,cors));
       }
-      if(request.method==="GET" && url.pathname.endsWith("/status")) return stub.fetch("https://room.internal/status").then(async r=>json(await r.json(),r.status,cors));
+      if(request.method==="GET" && parts[3]==="status") return stub.fetch("https://room.internal/status").then(async r=>json(await r.json(),r.status,cors));
     }
     if(parts.length===4 && parts[1]==="rooms" && safeCode(parts[2]) && parts[3]==="ws" && request.headers.get("Upgrade")==="websocket"){
       const stub=env.ROOMS.get(env.ROOMS.idFromName(parts[2]));
@@ -57,7 +57,7 @@ export class RoomDurableObject {
       const old=await this.state.storage.get("room");if(old)return json({ok:false,error:"Room code collision"},409);
       const b=await request.json();const room={hostName:b.hostName,hostToken:b.hostToken,createdAt:b.createdAt,players:[],phase:"lobby",round:1,announcement:"",alive:[],roles:[],votes:{},voteOpen:false};
       await this.state.storage.put("room",room);await this.state.storage.setAlarm(b.createdAt+ROOM_TTL);
-      return json({ok:true,code:this.state.id.toString().slice(-5),hostToken:b.hostToken});
+      return json({ok:true,code:b.code,hostToken:b.hostToken});
     }
     const room=await this.state.storage.get("room");
     if(!room||Date.now()-room.createdAt>ROOM_TTL)return json({ok:false,error:"Room expired"},410);
