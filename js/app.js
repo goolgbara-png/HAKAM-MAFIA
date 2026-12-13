@@ -475,12 +475,12 @@ function finish(w){
   sv();render();return true;
 }
 
-function end(){
+function printSessionReport(){\n  if(!G||G.phase!=='end')return toast('تقرير الجلسة متاح بعد انتهائها');\n  window.print();\n}\n\nfunction end(){
   const w=G.win,T={maf:['المافيا غلبت','الشارع صار لهم'],cit:['الربع غلبو المافيا','المدينة نظيفة'],jok:['المهرج ضحك عليكم',G.names[G.jn]+' طلّعوه بالتصويت']}[w];
   $('#app').innerHTML=`<div class="fl"></div><h1>${T[0]}<small>${T[1]} · ${G.round} جولات · ${Math.max(1,Math.round((Date.now()-G.t0)/60000))} دقيقة${G.eventName?` · ${esc(G.eventName)}`:''}</small></h1>
 <div class="card"><h3>الأدوار والنتائج</h3><table>${G.names.map((n,i)=>`<tr><td>${esc(n)}</td><td>${R[G.roles[i]].n}</td><td>${G.alive[i]?'نجا':'خرج'}</td></tr>`).join('')}</table></div>
 <div class="card"><h3>سجل الأحداث</h3>${G.log.map(l=>`<p class="lg">${esc(l)}</p>`).join('')}</div>
-<button class="btn gold" onclick="undo()">تراجع عن آخر خطوة</button><button class="btn red" onclick="newGame()">جولة جديدة</button><div class="ft">HAKAM MAFIA · الإصدار المحسّن<br>صنع عبدالرحمن محمد ضو</div>`;
+<button class="btn gold" onclick="printSessionReport()">تصدير تقرير الجلسة PDF</button><button class="btn gold" onclick="undo()">تراجع عن آخر خطوة</button><button class="btn red" onclick="newGame()">جولة جديدة</button><div class="ft">HAKAM MAFIA · الإصدار المحسّن<br>صنع عبدالرحمن محمد ضو</div>`;
 }
 function newGame(){if(timer){clearInterval(timer);timer=null}stopAllSpeech();lastNarr='';U.length=0;G=null;left=0;V='setup';try{localStorage.removeItem('mafia.g')}catch(e){}cm();render()}
 
@@ -982,4 +982,4 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||['localhost','12
 warmSpeechVoices();
 render();
 window.__HAKAM_MAFIA_READY__=true;
-window.__HAKAM_MAFIA_VERSION__="1.6.0-premium-ui";
+window.__HAKAM_MAFIA_VERSION__="1.7.0-premium-ui";
