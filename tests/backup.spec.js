@@ -63,3 +63,41 @@ test('backup validator rejects invalid role counts and unsafe statistics', async
   }));
   expect(results).toEqual({badCounts:false,badStats:false});
 });
+
+
+test('failed backup restore rolls previously saved local data back', async ({ page }) => {
+  await page.evaluate(async () => {
+    localStorage.setItem('mafia.c', JSON.stringify({cit:4}));
+    localStorage.setItem('mafia.setup', JSON.stringify({eventName:'البيانات الأصلية'}));
+    const originalSet = Storage.prototype.setItem;
+    let shouldFail = true;
+    Storage.prototype.setItem = function(key, value) {
+      if (key === 'mafia.setup' && shouldFail) {
+        shouldFail = false;
+        throw new DOMException('Simulated storage quota error', 'QuotaExceededError');
+      }
+      return originalSet.call(this, key, value);
+    };
+    window.confirm = () => true;
+    const backup = {
+      format:'hakam-mafia-backup',
+      version:1,
+      data:{
+        'mafia.c':JSON.stringify({mk:1,cit:3}),
+        'mafia.setup':JSON.stringify({eventName:'بيانات جديدة'})
+      }
+    };
+    const file = new File([JSON.stringify(backup)], 'backup.json', {type:'application/json'});
+    const input = document.createElement('input');
+    input.type = 'file';
+    Object.defineProperty(input, 'files', {configurable:true, value:[file]});
+    await importHakamBackup(input);
+    Storage.prototype.setItem = originalSet;
+  });
+
+  const values = await page.evaluate(() => ({
+    counts: JSON.parse(localStorage.getItem('mafia.c')),
+    eventName: JSON.parse(localStorage.getItem('mafia.setup')).eventName
+  }));
+  expect(values).toEqual({counts:{cit:4},eventName:'البيانات الأصلية'});
+});
