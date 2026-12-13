@@ -41,3 +41,25 @@ test('backup and restore controls are visible in the setup screen', async ({ pag
   await expect(page.getByRole('button', {name:'تنزيل نسخة احتياطية'})).toBeVisible();
   await expect(page.getByRole('button', {name:'استعادة نسخة احتياطية'})).toBeVisible();
 });
+
+test('backup validator rejects invalid role ids, alive flags and oversized player arrays', async ({ page }) => {
+  const results = await page.evaluate(() => {
+    const make = record => ({format:'hakam-mafia-backup',version:1,data:{'mafia.g':JSON.stringify({G:record,V:'game',left:0})}});
+    const base = {n:4,names:['A','B','C','D'],roles:['mk','cit','doc','cit'],alive:[1,1,1,1],dealt:[],phase:'day',round:1};
+    return {
+      valid: HAKAM_BACKUP.validate(make(base)).ok,
+      badRole: HAKAM_BACKUP.validate(make({...base,roles:['mk','cit','doc','unknown']})).ok,
+      badAlive: HAKAM_BACKUP.validate(make({...base,alive:[1,1,2,1]})).ok,
+      badCount: HAKAM_BACKUP.validate(make({...base,n:21,names:Array(21).fill('A'),roles:Array(21).fill('cit'),alive:Array(21).fill(1)})).ok
+    };
+  });
+  expect(results).toEqual({valid:true,badRole:false,badAlive:false,badCount:false});
+});
+
+test('backup validator rejects invalid role counts and unsafe statistics', async ({ page }) => {
+  const results = await page.evaluate(() => ({
+    badCounts: HAKAM_BACKUP.validate({format:'hakam-mafia-backup',version:1,data:{'mafia.c':JSON.stringify({mk:2,notARole:1})}}).ok,
+    badStats: HAKAM_BACKUP.validate({format:'hakam-mafia-backup',version:1,data:{'mafia.st':JSON.stringify({g:-1,m:0,c:0})}}).ok
+  }));
+  expect(results).toEqual({badCounts:false,badStats:false});
+});
