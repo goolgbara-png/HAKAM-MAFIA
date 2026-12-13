@@ -475,7 +475,12 @@ function finish(w){
   sv();render();return true;
 }
 
-function printSessionReport(){\n  if(!G||G.phase!=='end')return toast('تقرير الجلسة متاح بعد انتهائها');\n  window.print();\n}\n\nfunction end(){
+function printSessionReport(){
+  if(!G||G.phase!=='end')return toast('تقرير الجلسة متاح بعد انتهائها');
+  window.print();
+}
+
+function end(){
   const w=G.win,T={maf:['المافيا غلبت','الشارع صار لهم'],cit:['الربع غلبو المافيا','المدينة نظيفة'],jok:['المهرج ضحك عليكم',G.names[G.jn]+' طلّعوه بالتصويت']}[w];
   $('#app').innerHTML=`<div class="fl"></div><h1>${T[0]}<small>${T[1]} · ${G.round} جولات · ${Math.max(1,Math.round((Date.now()-G.t0)/60000))} دقيقة${G.eventName?` · ${esc(G.eventName)}`:''}</small></h1>
 <div class="card"><h3>الأدوار والنتائج</h3><table>${G.names.map((n,i)=>`<tr><td>${esc(n)}</td><td>${R[G.roles[i]].n}</td><td>${G.alive[i]?'نجا':'خرج'}</td></tr>`).join('')}</table></div>
