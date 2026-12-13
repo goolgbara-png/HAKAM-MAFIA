@@ -1,6 +1,6 @@
 # HAKAM MAFIA
 
-Current development release: **1.4.0** — dedicated judge control centre and expanded engine regression tests.
+Current development release: **1.7.0** — dedicated judge control centre and expanded engine regression tests.
 
 Arabic right-to-left game-host PWA.
 
