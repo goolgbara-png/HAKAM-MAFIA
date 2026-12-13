@@ -186,3 +186,20 @@ html.ui-ready .ui-reveal.is-visible{opacity:1;transform:translateY(0)}
   .ui-ripple{display:none}
   .ui-to-top,.card,.btn,.hero-action{transition:none}
 }
+
+
+/* HAKAM MAFIA 1.7 — clean session report printing / Save as PDF */
+@page{size:auto;margin:14mm}
+@media print{
+  html,body{background:#fff!important;color:#161616!important;min-height:auto!important}
+  body:before{display:none!important}
+  #app{width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+  #modal,#toast,.network-status,.ui-scroll-progress,.ui-to-top,button,.ft{display:none!important}
+  #app h1,#app h2,#app h3,#app p,#app td,#app th,#app small{color:#161616!important;text-shadow:none!important}
+  #app .card{background:#fff!important;color:#161616!important;border:1px solid #bbb!important;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+  #app table{width:100%;border-collapse:collapse}
+  #app td,#app th{border:1px solid #bbb!important;padding:7px!important}
+  #app .fl{background:#8f1b2d!important;box-shadow:none!important}
+  #app .lg{color:#333!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
